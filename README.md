@@ -14,6 +14,6 @@ Currently done :
 - Booting - Doing
 - Driver Porting - NOT DONE
 
-Currently reaching : 846.87 million estimated kernel instructions
+Currently reaching : 1.4 billion estimated kernel instructions
 
 Be warned that when this first release it will be very unstable and may brick your device . Proceed with caution
