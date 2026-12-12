@@ -12,7 +12,7 @@ Currently done :
 - Extracting FFU Files - DONE
 - Porting - Almost done (specefic issues with the kernel that requires spoofing)
 - Booting - Almost done (specefic dlls that tries to locate WP 8.1 boot files that arent in the 7.1 qualcomm bootloader)
-- Driver Porting - NOT DONE
+- Driver Porting - starting (drivers need to start being ported for booting)
 
 Currently reaching : 5 billion estimated kernel instructions
 
