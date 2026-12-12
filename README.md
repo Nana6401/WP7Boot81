@@ -1,25 +1,50 @@
 # WP7Boot81
 
-Current source and verified status: [STATUS.md](STATUS.md). The experimental virtual-board run reached **5,250,000,000 estimated continuation instructions**, excluding **735,924 assisted repair instructions**. A reboot-safe checkpoint was restored and verified in a fresh process. Full boot and Lumia hardware compatibility remain unverified.
+Experimental research toward running **Windows Phone 8.1 on the Nokia Lumia 800 (RM-801)**. The project explores bootloader integration, EFI bridge prototypes, driver behavior and an offline virtual board.
 
-## Earlier project overview
-Windows phone 8.1 on Windows phone 7.X (unfortunatly vibecoded)
+## Current status
 
-PROJECT IS COMPLETLY RENOVATED WITH A NEW APPROACH
+The latest verified run reached **5,250,000,000 estimated continuation instructions** and stopped at its target. **735,924 assisted repair instructions are excluded** from that milestone.
 
-This project aims at Porting the Windows Phone 7.X Bootloader to Windows phone 8.1 to work on a vast majority of Windows 7 Phones.
+- A reboot-safe checkpoint and matching source archive were saved locally.
+- A fresh process restored the checkpoint and verified CPU, RAM, clock and device state without executing further guest instructions.
+- The run passed the earlier PMIC failure after an experimental virtual-board resource correction and native driver retry.
+- A peripheral/RAM overlap was corrected, with an EFI allocation test covering future cold starts.
 
-Currently done :
+**Full boot and Lumia 800 hardware compatibility remain unverified.** Instruction counts measure execution, not completion of the port. The successful run includes assisted initialization; an uninterrupted cold boot has not been demonstrated. There is currently no flashable ROM release.
 
-- Locating the bootloader - DONE
-- Mapping Bootloader - DONE
-- Extracting FFU Files - DONE
-- Porting - Almost done (specefic issues with the kernel that requires spoofing)
-- Booting - Almost done (specefic dlls that tries to locate WP 8.1 boot files that arent in the 7.1 qualcomm bootloader)
-- Driver Porting - starting (drivers need to start being ported for booting)
+See [STATUS.md](STATUS.md) for verified results, limitations and dependency details.
 
-Latest verified counter: 4,975,266,224 estimated instructions (5B target not reached; see STATUS.md)
+## Repository contents
 
-Current issue : specefic dll's to windows phone 8.1 that isn't supported by the qualcomm bootloader
+| Location | Contents |
+| --- | --- |
+| [work/](work/) | Emulator support, virtual devices, checkpoint tools, diagnostics and tests |
+| [Boot bridge prototypes](outputs/bootloader/port-src/) | PE32, EFI memory, input and SMEM bridge research |
+| [Driver prototypes](outputs/driver-port/) | UART, NT UART and CPU experiments |
+| [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) | Hashes and byte lengths for copied source files |
 
-Be warned that when this first release it will be very unstable and may brick your device . Proceed with caution
+Firmware, extracted OS files, device backups, RAM checkpoints, compiled binaries and downloaded toolchains are excluded. Existing component license notices are retained.
+
+## Working with the source
+
+Use **Python 3.12** and the dependencies in [requirements.txt](requirements.txt). Some tools require Windows APIs, compiled host libraries, a C/ARM toolchain or separately obtained firmware and metadata. A source checkout alone cannot recreate the private saved CPU.
+
+These model tests do not require a phone or firmware image:
+
+```powershell
+python -m pip install -r requirements.txt
+New-Item -ItemType Directory -Force outputs/verification | Out-Null
+python work/test_sdc_apps.py
+python work/test_qup_controller.py
+python work/test_slimbus_clock.py
+```
+
+Historical replay scripts require the exact checkpoint and matching source dependencies. Their build-specific assumptions are documented in the source and [STATUS.md](STATUS.md).
+
+## Remaining work
+
+- Reproduce initialization from a cold start without assisted repair.
+- Expand and validate the required peripheral models and driver interfaces.
+- Validate the boot path and drivers on Lumia 800 hardware.
+- Establish full boot before preparing a flashable image.
