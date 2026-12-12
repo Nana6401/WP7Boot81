@@ -6,8 +6,13 @@ BAMS=(0x12402000,0x12142000,0x12182000,0x121c2000,0x12202000)
 def reserve_gcc(descriptors):
  result=descriptors
  for off in range(0,0x4000,4096):result=reserve_timer_page(result,GCC+off)
+ # APCS IPC is also inside the prototype's low RAM bank. Reserve it before
+ # allocation so the zero-page worker cannot clear a live peripheral window.
+ from qcom_rpm_model import IPC_BASE
+ result=reserve_timer_page(result,IPC_BASE)
  for item in result:
   if GCC<=item['physical_start']<GCC+0x4000:item['reason']='Synthetic donor GCC MMIO; excluded from EFI RAM allocation before boot'
+  if item['physical_start']==IPC_BASE:item['reason']='Synthetic APCS IPC MMIO; excluded from EFI RAM allocation before boot'
  return result
 
 def install(g):

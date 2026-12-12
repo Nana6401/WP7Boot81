@@ -1,6 +1,6 @@
 # WP7Boot81
 
-Current source and verified status: [STATUS.md](STATUS.md). The latest 5B attempt stopped at **4,975,266,224** on a real guest PMIC bugcheck; full boot remains unverified.
+Current source and verified status: [STATUS.md](STATUS.md). The experimental virtual-board run reached **5,250,000,000 estimated continuation instructions**, excluding **735,924 assisted repair instructions**. A reboot-safe checkpoint was restored and verified in a fresh process. Full boot and Lumia hardware compatibility remain unverified.
 
 ## Earlier project overview
 Windows phone 8.1 on Windows phone 7.X (unfortunatly vibecoded)

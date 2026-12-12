@@ -1,12 +1,14 @@
-# Verified source snapshot â€” 12 December 2026
+# Verified source snapshot - 12 December 2026
 
-This repository contains experimental offline emulation, image-loading and driver prototypes for the Lumia 800 / Windows Phone 8.1 research project.
+The experimental virtual-board run reached **5,250,000,000 estimated continuation instructions** and stopped at the requested target. The **735,924 assisted repair instructions are excluded** from that milestone; the native counter is 5,250,735,924. Execution estimates do not establish full boot. Lumia 800 hardware compatibility remains unverified and this source is not a flashable ROM.
 
-The 5-billion-instruction target was **not reached**. The saved CPU is paused at **4,975,266,224 estimated instructions**, after a real guest bugcheck **0x7E** (`0xC0000005`, access violation) following a null callback in `qcpmic8930.sys`. Instructions after the null fault at 4,948,953,243 are crash handling, not further boot progress. Full boot and Lumia hardware compatibility have not been demonstrated; this source snapshot is not a flashable ROM.
+The earlier PMIC crash was reproduced in a historical checkpoint. Investigation found that donor SSBI windows overlapped RAM advertised by the prototype. The new explicit virtual PMIC model uses separate physical windows, and the original guest driver performed teardown and initialization after an assisted resource rebind and retry. This is a host-assisted virtual-board experiment; a physical driver port and uninterrupted natural cold boot have not been demonstrated.
 
-The callback comes from the PMIC dispatch table (RVA `0x3bfe0`, stride `0xf4`, callback offset `0xc`). Both observed callback slots were zero. Next work is to trace table initialization and the missing PMIC interface/backend, then replay a pre-failure checkpoint. The internal KeBugCheck2 observer and active-bugcheck resume guard prevent continuing through a known fatal state.
+A second overlap involved the APCS IPC page and the kernel zero-page worker. The guest memory-removal API excluded that page from its RAM runs; the cold-start EFI reservation now also excludes it before allocation. The diagnostic request limit for an unavailable power service was extended while preserving its unsupported result. Existing bugcheck stops remain active.
 
-The private checkpoint was restored in a fresh paused worker with CPU/MMU/VFP, RAM, clock and device fingerprints verified, without guest execution. Original firmware and device backups remain local. Those files are not included here.
+The final checkpoint and matching source archive were restored in a fresh process. CPU/MMU/VFP, RAM, clock and device fingerprints passed the loader checks without guest execution; no active guest bugcheck was found. The original kernel hash and original backup lengths were unchanged. Private checkpoints and firmware remain local.
+
+New source includes the virtual SSBI model, checkpoint RAM reader, diagnostic/replay tools, resource-rebind experiment, native memory ownership correction, continuation controller, target verifier and focused model tests. Some scripts require this exact donor build and historical checkpoint sources; they are research tools requiring private local inputs.
 
 ## Source layout
 

@@ -12,7 +12,9 @@ def reject_power(u,g,number):
  if pc!=0x85c661dc or cpsr&31!=0x13 or not cpsr&32 or cpsr&((0x3f<<10)|(3<<25)) or g.get('kernel_debug_events'):return False
  if debug_read(u,pc-12,14)!=SIGNATURE or u.reg_read(UC_ARM_REG_R0)!=0x402000 or u.reg_read(UC_ARM_REG_R2) not in (0,1):return False
  record=g['out'].setdefault('scm_power_service',dict(total=0,events=[],capability='Power collapse unavailable in this virtual monitor; SCM_EOPNOTSUPP=-4'))
- if record['total']>=4096:raise RuntimeError('Bounded unsupported SCM power requests reached')
+ limit=record.get('request_limit',4096)
+ if type(limit) is not int or not 4096<=limit<=65536:raise RuntimeError('Invalid SCM diagnostic request limit')
+ if record['total']>=limit:raise RuntimeError('Bounded unsupported SCM power requests reached')
  record['total']+=1;record['events'].append(dict(pc=hex(pc),command='0x402000',flag=u.reg_read(UC_ARM_REG_R2),result=-4,power_collapsed=False))
  del record['events'][:-128]
  u.reg_write(UC_ARM_REG_R0,0xfffffffc)

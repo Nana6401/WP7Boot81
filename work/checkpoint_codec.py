@@ -175,7 +175,7 @@ def device_fingerprints(g):
   if hasattr(obj,'__dict__'):return {k:value(v,seen) for k,v in vars(obj).items() if k not in ['g','u','hook','hooks','_native_header']}
   raise TypeError('Unrecognized device state '+str(type(obj)))
  result={}
- for name in ['instruction_clock','gic_model','qcom_timer_banks','counter','demand_ram','adm_config_model','cold_bam_models','rpm_model','mmcc_model','lcc_model','tsens_model','gcc_config_model','wfi_wait','device','shared_imem','usb_config','iommu_context','iommu_contexts','gsbi_config','cold_smem','slimbus_config','vfe_core','qup_controllers','sdcc_ports','prng_model']:
+ for name in ['instruction_clock','gic_model','qcom_timer_banks','counter','demand_ram','adm_config_model','cold_bam_models','rpm_model','mmcc_model','lcc_model','tsens_model','gcc_config_model','wfi_wait','device','shared_imem','usb_config','iommu_context','iommu_contexts','gsbi_config','cold_smem','slimbus_config','vfe_core','qup_controllers','sdcc_ports','prng_model','ssbi_virtual']:
   if name in g:
    data=json.dumps(value(g[name],set()),sort_keys=True).encode();result[name]=hashlib.sha256(data).hexdigest()
  return result

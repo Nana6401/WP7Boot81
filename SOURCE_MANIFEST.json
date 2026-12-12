@@ -1,6 +1,14 @@
 {
   "snapshot_date": "2026-12-12",
+  "milestone_continuation_instructions": 5250000000,
+  "assisted_instructions_excluded": 735924,
   "files": [
+    {
+      "path": "outputs/bootloader/Install-Diagnostic-Driver.ps1",
+      "bytes": 1835,
+      "sha256": "d66469e157ce901f1d43e9a5202cfd688e17704de9642e2846da37463a2d2052",
+      "git_blob_sha1": "7f9bb558d235e838cc701705fa1fdc8a75bbfc46"
+    },
     {
       "path": "outputs/bootloader/capture_dload_smem.py",
       "bytes": 11432,
@@ -14,10 +22,10 @@
       "git_blob_sha1": "335fbce82d3e37de1571f044aaacbf2b334652f3"
     },
     {
-      "path": "outputs/bootloader/Install-Diagnostic-Driver.ps1",
-      "bytes": 1835,
-      "sha256": "d66469e157ce901f1d43e9a5202cfd688e17704de9642e2846da37463a2d2052",
-      "git_blob_sha1": "7f9bb558d235e838cc701705fa1fdc8a75bbfc46"
+      "path": "outputs/bootloader/port-src/README.md",
+      "bytes": 4793,
+      "sha256": "d0f2555314cbf60fb8ad664e8914492994c3e7459a56bce16afd4f1ed9e65d32",
+      "git_blob_sha1": "e1867e78d8e3a8e83f4d9ea1d6c65be36d251bb6"
     },
     {
       "path": "outputs/bootloader/port-src/efi_input_queue.c",
@@ -56,12 +64,6 @@
       "git_blob_sha1": "97d72fee889fb7200d6544a6337456147256a4e6"
     },
     {
-      "path": "outputs/bootloader/port-src/README.md",
-      "bytes": 4793,
-      "sha256": "d0f2555314cbf60fb8ad664e8914492994c3e7459a56bce16afd4f1ed9e65d32",
-      "git_blob_sha1": "e1867e78d8e3a8e83f4d9ea1d6c65be36d251bb6"
-    },
-    {
       "path": "outputs/bootloader/port-src/smem_ram.c",
       "bytes": 2970,
       "sha256": "3a7a22ed76914c5c39d85457ae67c0e20d196d2919742660e09b96d189463683",
@@ -78,6 +80,12 @@
       "bytes": 2593,
       "sha256": "9f29e4ffee1c7b27d1c8e24bd45cfa11ec4f50b00d12a0d21d396b52e419948a",
       "git_blob_sha1": "b167cf2851d9dea212de864a07d1104ab18d6991"
+    },
+    {
+      "path": "outputs/driver-port/cpu-experiments/README.md",
+      "bytes": 4119,
+      "sha256": "c2988def0aafdd640368caaf151020aa8e189f61cd93efb7628dd372c08910ce",
+      "git_blob_sha1": "2ebb22c0b9e329322dce4a25ba1d1be05c7e5939"
     },
     {
       "path": "outputs/driver-port/cpu-experiments/arm_irq_entry.py",
@@ -174,12 +182,6 @@
       "bytes": 2225,
       "sha256": "2d533602add2d67a5b97d9d08f2730924937207021a0caf1544e52e855063ff3",
       "git_blob_sha1": "0aec5dc17b7dc40236478d8d848823cc27fdb949"
-    },
-    {
-      "path": "outputs/driver-port/cpu-experiments/README.md",
-      "bytes": 4119,
-      "sha256": "c2988def0aafdd640368caaf151020aa8e189f61cd93efb7628dd372c08910ce",
-      "git_blob_sha1": "2ebb22c0b9e329322dce4a25ba1d1be05c7e5939"
     },
     {
       "path": "outputs/driver-port/cpu-experiments/recover_dal_uart_properties.py",
@@ -362,6 +364,12 @@
       "git_blob_sha1": "ac4989acc4c46d70ee60ab8e67ca73218d9cc1b9"
     },
     {
+      "path": "outputs/driver-port/nt-uart/README.md",
+      "bytes": 2994,
+      "sha256": "1da1b92c6d709b89e268fe7dfad6c612224a1f8713d9d53bf47f1bcd492765f1",
+      "git_blob_sha1": "8b59ff4dd508129accaff3d67ac4fbf397cc8c79"
+    },
+    {
       "path": "outputs/driver-port/nt-uart/build_donor_import_contract.py",
       "bytes": 1313,
       "sha256": "8bb308c3c57267ab08683759f5de516c2c17a3beb06a57c7e64783662335e831",
@@ -384,12 +392,6 @@
       "bytes": 11410,
       "sha256": "cd536c5ba99577c6825a26578cb56dab26a032f2d8eb9a83f0eeb97c71d9a10d",
       "git_blob_sha1": "55b5e0867cc73683fe17562a2d87176d6bf4f76b"
-    },
-    {
-      "path": "outputs/driver-port/nt-uart/README.md",
-      "bytes": 2994,
-      "sha256": "1da1b92c6d709b89e268fe7dfad6c612224a1f8713d9d53bf47f1bcd492765f1",
-      "git_blob_sha1": "8b59ff4dd508129accaff3d67ac4fbf397cc8c79"
     },
     {
       "path": "outputs/driver-port/nt-uart/test_nt_uart_driver.py",
@@ -1101,15 +1103,21 @@
     },
     {
       "path": "work/checkpoint_codec.py",
-      "bytes": 19086,
-      "sha256": "eb2c8a4cd0cb4377c1cee29d9551e90e2b8d0343c2672b555509637c1b8bc051",
-      "git_blob_sha1": "7ae51cbcf97dce4f031dc337ea401ca9fcff93d4"
+      "bytes": 19101,
+      "sha256": "8c68aa3a61a8fb7fc6bef02991ade182e5dcc5b77e3afddcdb55067388a42b85",
+      "git_blob_sha1": "c4116db4a022a7b6995f83849eab8d0687bf8c38"
     },
     {
       "path": "work/checkpoint_engine.py",
       "bytes": 3493,
       "sha256": "9aa134c452b9f58eb0564d2f30eb412a9f8c938b5e872c879fbb7406ead6aea3",
       "git_blob_sha1": "e4f94d21e32a5c7e61a4d25a4e2c8a553da68a43"
+    },
+    {
+      "path": "work/checkpoint_memory_reader.py",
+      "bytes": 1482,
+      "sha256": "3d1175c8ebe6cea4d4fe1205da1499a880dc255ec494b01cecb2bc2dbd6c7a1c",
+      "git_blob_sha1": "b1aa5ecaea306dba6a510de846899357f59680fd"
     },
     {
       "path": "work/checkpoint_test_models.py",
@@ -1182,6 +1190,18 @@
       "bytes": 3400,
       "sha256": "70a78acde3a84c6ee1ac089ea97385992b3b98a42f509390cd837838fba1c837",
       "git_blob_sha1": "d486049bd012228c40d5426e0d82fcd9183a4d3c"
+    },
+    {
+      "path": "work/continue_pmic_5250m.py",
+      "bytes": 8499,
+      "sha256": "9fe671ef203080973977310e10f58b33a73aabcdd31e0d82e590ce4b4ae894e2",
+      "git_blob_sha1": "8649a198439b91579544a65be1618576f16aca38"
+    },
+    {
+      "path": "work/continue_pmic_5250m_v2.py",
+      "bytes": 9166,
+      "sha256": "873d6ec4757f69af0a745f8b168ab96a1e8dcd7c02cb423d4b90a77bacf0546a",
+      "git_blob_sha1": "0c40a49cbadb59534f3226eff9012a6b58dcd330"
     },
     {
       "path": "work/continue_with_checkpoints.py",
@@ -1260,6 +1280,18 @@
       "bytes": 1087,
       "sha256": "c74ce2828c2e4f47aeb6383393cf37875af9e7dc95a06cba6d56cf03fbda0228",
       "git_blob_sha1": "68f80ee7f6bf72d958f6bdf53b6e7fe5a4f91414"
+    },
+    {
+      "path": "work/diagnose_pmic_rebind.py",
+      "bytes": 5239,
+      "sha256": "e0beef78a077581a04d1e44701e6d851d9207a6556573e15e6e11307a03838c5",
+      "git_blob_sha1": "5089d5e2209698efb967842f4fc011c0041d0b85"
+    },
+    {
+      "path": "work/diagnose_pmic_transport.py",
+      "bytes": 4041,
+      "sha256": "0d6304036cb80fce3d9c04ebb2eba3f66a49bf682b079f4f649a696ae58bc539",
+      "git_blob_sha1": "cec920db255583bdcfa100ed92eb9f764cbe3bd5"
     },
     {
       "path": "work/diagnostic_rpm_kick.py",
@@ -1359,9 +1391,9 @@
     },
     {
       "path": "work/donor_virtual_platform.py",
-      "bytes": 3548,
-      "sha256": "89c10081500e9adea2b11e17d385df928e764317f17f4eaa48fcbd065a969991",
-      "git_blob_sha1": "3b14aee6925bcafc6a93222fe7733d234c362652"
+      "bytes": 3906,
+      "sha256": "0e04b78a032a6df500b77f33808d6b2011002b630fd737579c09f6aa8a37af12",
+      "git_blob_sha1": "baa255c1882a7b1fc1b3a5be541114e79c663100"
     },
     {
       "path": "work/download_wdk_headers_index.py",
@@ -2780,6 +2812,24 @@
       "git_blob_sha1": "b32b0d703be0a6be19f41ccb3a31026184654b1d"
     },
     {
+      "path": "work/pmic5250_audit_mmio.py",
+      "bytes": 353,
+      "sha256": "51e8f82dc38418b83b532b5cb139093277a2199d0ad9f58ebad6e89e853cac2c",
+      "git_blob_sha1": "761d77a0d987e803d5a9d4c7852103d26e3b556e"
+    },
+    {
+      "path": "work/pmic5250_scm_budget.py",
+      "bytes": 1043,
+      "sha256": "708134715e0ea082b3a40f353b5fe764d991ab7b33793966b91b4002b7ed8cb9",
+      "git_blob_sha1": "b1a019ffcb888a2c8bc75739e409e18cc9eee49a"
+    },
+    {
+      "path": "work/pmic_virtual_rebind.py",
+      "bytes": 4417,
+      "sha256": "da82a37285b00d180bc7298defc0bec3b11f8f3a273064d01bbdfe9dac688e36",
+      "git_blob_sha1": "660e886e7df7f5f64b4e78096ac0995e1514cf5c"
+    },
+    {
       "path": "work/prefetch_vector_arm.s",
       "bytes": 249,
       "sha256": "b013e08825e037bc99548ee8d4918be665d076c8cbea7beafd72bd2a25c4ebba",
@@ -2934,6 +2984,12 @@
       "bytes": 3793,
       "sha256": "41d168aa8703932fe13e3508bd1107c66cef15b17725924ae4ca514df7231d0d",
       "git_blob_sha1": "fb9279572c1ad1477d9a0b7bfd5dd15edf853d25"
+    },
+    {
+      "path": "work/qcom_ssbi_virtual.py",
+      "bytes": 3601,
+      "sha256": "83cab83e9bd3f6e7eb4f7e9f7e87441688d89e23c489e5fa02d7f67da99dfd1f",
+      "git_blob_sha1": "a282d0270d7ed783629a8a5a6452862a5651740a"
     },
     {
       "path": "work/qcom_timer_model.py",
@@ -3153,9 +3209,9 @@
     },
     {
       "path": "work/scm_power_control.py",
-      "bytes": 2090,
-      "sha256": "81dbdc6f92b91fcfc3d291916861573175cb3589aa8623fbffd6b9b3950d4adc",
-      "git_blob_sha1": "b1380b5e99ca043c251cabb5e2804b79099f6c80"
+      "bytes": 2243,
+      "sha256": "ceb3cc61db4614979d5696456ae8f17a094744970a2054fac62d9fa5f9fd2b50",
+      "git_blob_sha1": "50730c37260f40408ed4cde16b18b085e0898bf3"
     },
     {
       "path": "work/sdc_apps_control.py",
@@ -3914,6 +3970,12 @@
       "git_blob_sha1": "0ce7a27f1e52fba1e46ed05c2510273e53c21a87"
     },
     {
+      "path": "work/test_ipc_memory_ownership.py",
+      "bytes": 833,
+      "sha256": "2e945295f5c6e1a1c9d514572faa6fc35ca346fe876b2cadc1bd4033b7d8d013",
+      "git_blob_sha1": "9000ace0367876e3e95b04ac3b8e324a99756c7b"
+    },
+    {
       "path": "work/test_kernel_budget_accounting.py",
       "bytes": 1311,
       "sha256": "b340b3c4aafb9a14866c4d7bcec3b32cf418d19148f7450316c5a1ee9811b048",
@@ -4358,6 +4420,12 @@
       "git_blob_sha1": "a3938868f490cccff43312147ffcfaa96b4c06fa"
     },
     {
+      "path": "work/test_pmic_native_initializer.py",
+      "bytes": 2034,
+      "sha256": "4ba1b78013292104a4ac04720b52294b82f75d9f9cac12061b6964a877c8ce68",
+      "git_blob_sha1": "fdb7751eb44a2e9de6ba75595b5853f542d92a5a"
+    },
+    {
       "path": "work/test_pool_store_mapping.py",
       "bytes": 2386,
       "sha256": "79d4179d8392eea640cafa6c00115595c786a07dada8d4fe7a8c46d3522c54b1",
@@ -4766,6 +4834,18 @@
       "git_blob_sha1": "62f1fc23f6100a65a240c48cf52f92c2887d3bc6"
     },
     {
+      "path": "work/trace_pmic_early.py",
+      "bytes": 4802,
+      "sha256": "63649b18a352762f3007a7ea68832ec07a415d8f1a6d60951e4df0ffe6aa29f9",
+      "git_blob_sha1": "9fd3f129220646d461f980141192f6bc04cc870f"
+    },
+    {
+      "path": "work/trace_pmic_replay.py",
+      "bytes": 6635,
+      "sha256": "8157c826139627fbb235bdc7929ad326173b6544356e036c0eec6e0855b34e94",
+      "git_blob_sha1": "30a4bdd7c6119d195ce9a15f92880b29d65546f9"
+    },
+    {
       "path": "work/trace_winload_return.py",
       "bytes": 1495,
       "sha256": "588d6a77ba7078d62c5702cc4d545ccb7b6527ca3a5f9b7e52335ab894794b52",
@@ -4898,6 +4978,12 @@
       "git_blob_sha1": "8e01b251ecefe3bc69bd462a22f0a145a5a1bd5c"
     },
     {
+      "path": "work/verify_pmic_5250m_target.py",
+      "bytes": 4303,
+      "sha256": "6113e1a4e5d12cdb9531826bfe319a1f458e452c5c1df4e2161adc81845fd235",
+      "git_blob_sha1": "980061d6f6ddb44c01a0c156e7093bbefdef055b"
+    },
+    {
       "path": "work/verify_pool_store_blocker.py",
       "bytes": 2866,
       "sha256": "98a39c7c9bf2ea29bd2d1261d9c814e86990730a0a8ee56803addec158f1f9f0",
@@ -4944,6 +5030,12 @@
       "bytes": 7807,
       "sha256": "95c9a443230715b102b4f261a44a34fcaf4684ba0a82a4cb646ea84999aefe00",
       "git_blob_sha1": "e1e9aea2933cd4b93d82ae752844985fc087decc"
+    },
+    {
+      "path": "work/virtual_mmio_ram_exclusion.py",
+      "bytes": 3366,
+      "sha256": "cf0e923747742eeeeafaf1044a7ec7d3118222a4158d592f73b47a9795f6d183",
+      "git_blob_sha1": "8e84b640e016ef72493dde9b96a27ee9080e5001"
     },
     {
       "path": "work/watch_continuation_storage.py",
