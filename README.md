@@ -16,4 +16,6 @@ Currently done :
 
 Currently reaching : 5 billion estimated kernel instructions
 
+Current issue : specefic dll's to windows phone 8.1 that isn't supported by the qualcomm bootloader
+
 Be warned that when this first release it will be very unstable and may brick your device . Proceed with caution
