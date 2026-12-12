@@ -1,0 +1,2 @@
+import json
+p=json.load(open('outputs/bootloader/analysis/efi-timer-irq-delivery-experiment.json'));print('STOP',p['stop_reason'],p['pc'],'chunks',len(p['kernel_chunk_progress']));print('IRQ',p['timer_irq_delivery']);g=p['gic_register_model'];print('GIC ACK',g['acknowledgements'],'EOI',g['eois'],'cpu',g['cpu'],'enabled',g['enabled_words'],'pending',g['pending_words']);print('debug',p['kernel_debug_events']);print('faults',p['faults']);print('state',p['kernel_stop_state']['registers']);print('stalls',p['qcom_timer_model']['stall_events'])

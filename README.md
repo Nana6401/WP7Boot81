@@ -1,4 +1,8 @@
 # WP7Boot81
+
+Current source and verified status: [STATUS.md](STATUS.md). The latest 5B attempt stopped at **4,975,266,224** on a real guest PMIC bugcheck; full boot remains unverified.
+
+## Earlier project overview
 Windows phone 8.1 on Windows phone 7.X (unfortunatly vibecoded)
 
 PROJECT IS COMPLETLY RENOVATED WITH A NEW APPROACH
@@ -14,7 +18,7 @@ Currently done :
 - Booting - Almost done (specefic dlls that tries to locate WP 8.1 boot files that arent in the 7.1 qualcomm bootloader)
 - Driver Porting - starting (drivers need to start being ported for booting)
 
-Currently reaching : 5 billion estimated kernel instructions
+Latest verified counter: 4,975,266,224 estimated instructions (5B target not reached; see STATUS.md)
 
 Current issue : specefic dll's to windows phone 8.1 that isn't supported by the qualcomm bootloader
 

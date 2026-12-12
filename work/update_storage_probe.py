@@ -1,0 +1,11 @@
+from pathlib import Path
+p=Path('work/probe_efi_entry.py')
+s=p.read_text()
+s=s.replace("parser.add_argument('--instruction-budget'", "parser.add_argument('--donor-storage',action='store_true',help='Expose donor EFIESP GPT device path (offline only)')\nparser.add_argument('--instruction-budget'")
+s=s.replace("protocol_registry={", "if options.donor_storage:\n    # UEFI packed HARDDRIVE_DEVICE_PATH; values read from donor GPT.\n    disk=root/'work/python/lumia520.img'\n    with disk.open('rb') as source:\n        source.seek(512);gpt=source.read(512)\n        assert gpt[:8]==b'EFI PART'\n        table_lba=struct.unpack_from('<Q',gpt,72)[0]\n        entry_size=struct.unpack_from('<I',gpt,84)[0]\n        source.seek(table_lba*512+20*entry_size);partition=source.read(entry_size)\n    start,end=struct.unpack_from('<QQ',partition,32)\n    assert partition[56:128].decode('utf-16-le').rstrip('\\0')=='EFIESP'\n    u.mem_write(device_root_path,struct.pack('<BBHIQQ',4,1,42,21,start,end-start+1)+partition[16:32]+bytes([2,2])+b'\\x7f\\xff\\x04\\0')\nprotocol_registry={")
+s=s.replace("services={};requests=[];faults=[]", "services={};requests=[];faults=[];stop_reason_override=None")
+s=s.replace("global heap_next", "global heap_next,stop_reason_override")
+s=s.replace("        requests.append(request)", "        requests.append(request)\n        if services[address]=='ConsoleInEx.ReadKeyStrokeEx' and 'Windows failed to start' in ''.join(console_output) and '0xc0000225' in ''.join(console_output):\n            request['implemented']='Stopped at rendered Boot Manager error awaiting input'\n            stop_reason_override='Boot Manager error 0xc0000225 waiting for input'\n            u.emu_stop();return")
+s=s.replace("out['instruction_budget']=", "if stop_reason_override:out['stop_reason']=stop_reason_override\nout['donor_storage_device_path']=options.donor_storage\nout['instruction_budget']=")
+s=s.replace("name='efi-console-probe.json' if", "name='efi-donor-storage-probe.json' if options.donor_storage else 'efi-console-probe.json' if")
+p.write_text(s)

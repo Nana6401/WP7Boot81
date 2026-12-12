@@ -1,0 +1,25 @@
+LIBRARY ntoskrnl.exe
+EXPORTS
+ IoAcquireRemoveLockEx @531
+ IoReleaseRemoveLockEx @720
+ IofCompleteRequest @823
+ ExAcquireFastMutex @124
+ ExReleaseFastMutex @227
+ IoSetDeviceInterfaceState @745
+ IoReleaseRemoveLockAndWaitEx @719
+ RtlFreeUnicodeString @1687
+ IofCallDriver @822
+ IoDetachDevice @604
+ IoDeleteDevice @601
+ KeInitializeEvent @918
+ KeWaitForSingleObject @1069
+ MmMapIoSpace @1159
+ MmUnmapIoSpace @1193
+ PoStartNextPowerIrp @1422
+ PoCallDriver @1368
+ IoCreateDevice @577
+ IoInitializeRemoveLockEx @672
+ IoAttachDeviceToDeviceStack @548
+ IoRegisterDeviceInterface @708
+ KeSetEvent @1035
+ memcpy @2371

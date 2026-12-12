@@ -1,0 +1,2 @@
+import json
+p=json.load(open('outputs/bootloader/analysis/efi-native-clock-init-milestone.json'));print('STOP',p['stop_reason']);print('clock',p['clock_initialization_events']);print('IRQ count',len(p['timer_irq_delivery']['events']));g=p['gic_register_model'];print('ACK',g['acknowledgements'],'EOI',g['eois']);print('faults',p['faults'],'bugchecks',p['kernel_debug_events']);print('stalls',p['qcom_timer_model']['stall_events']);print('regs',p['kernel_stop_state']['registers'])

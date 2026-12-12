@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('work/probe_efi_entry.py');s=p.read_text().replace("[(0x28f4,0xe0),(0x2e6b0,0x2b0)]", "[(0x28f4,0xe0),(0x29e8,0xa00),(0x2e6b0,0x2b0)]");p.write_text(s)
