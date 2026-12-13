@@ -42,6 +42,7 @@ def decode_access(u):
   return dict(pc=hex(pc),instruction=debug_read(u,pc,4).hex(),instruction_size=4,address=hex(address),size=8,alignment=4,write=True,base_register=8,data_registers=[3,2],writeback=False,value=int.from_bytes(value,'little'))
  elif first==0xe8a3 and struct.unpack('<H',debug_read(u,pc+2,2))[0]==0x1002:
   # Observed memset STMIA.W r3!, {r1,r12}; no general multi-transfer claim.
+  if cpsr&(1<<9):return None
   address=u.reg_read(UC_ARM_REG_R3)
   value=struct.pack('<II',u.reg_read(UC_ARM_REG_R1),u.reg_read(UC_ARM_REG_R12))
   return dict(pc=hex(pc),instruction=debug_read(u,pc,4).hex(),instruction_size=4,address=hex(address),size=8,alignment=4,write=True,base_register=3,data_registers=[1,12],writeback=True,expected_base_after=hex((address+8)&0xffffffff),value=int.from_bytes(value,'little'))

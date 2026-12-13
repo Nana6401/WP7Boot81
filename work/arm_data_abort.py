@@ -64,13 +64,13 @@ def enter_translation_abort(u,number):
  unaligned_scalar=access['size']<=4 and not access.get('exclusive') and not u.cpr_read(15,0,1,0,0,0,False)&2
  if misaligned and unaligned_scalar:misaligned=False
  if misaligned and not access.get('exclusive'):return None
- # Multi-transfer faults normally require one page. One exact NEON store can
+ # Multi-transfer faults normally require one page. Exact supported stores can
  # restart across a valid ordinary-RAM prefix and a proven invalid next page:
  # replaying a partial prefix is idempotent, with native writeback on success.
  crossed=(address&4095)+access['size']>4096
  fault_address=address
  if crossed:
-  vector_store=access['instruction'] in ('03f90d02','03f90d0a','03f90d07','03f90f02','c8e90232') and access['write']
+  vector_store=access['instruction'] in ('03f90d02','03f90d0a','03f90d07','03f90f02','c8e90232','a3e80210') and access['write']
   vector_load=access['instruction'] in ('21f90d02','21f90d07','21f90d0a','a1f90d01') and not access['write']
   if not (vector_store or vector_load or unaligned_scalar or number==3 and access.get('cross_page_thumb32')) or address+access['size']>1<<32:return None
   prefix=4096-(address&4095);mapping=describe_mapping(u,address,access['write'],1)

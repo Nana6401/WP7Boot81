@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-13",
-  "milestone_continuation_instructions": 6750000004,
+  "milestone_continuation_instructions": 7500000000,
   "assisted_instructions_excluded": 735924,
   "files": [
     {
@@ -737,15 +737,15 @@
     },
     {
       "path": "work/arm_data_abort.py",
-      "bytes": 7349,
-      "sha256": "89c82b8c3341a802e00cdfaa6b5cdaa34b89f200c627f168d82df412f4ff2c0f",
-      "git_blob_sha1": "5073dedda14f6b4b6d59b234349a80cbcacca1aa"
+      "bytes": 7362,
+      "sha256": "7796b8406ca4030c287d151790ccedc22444c5fb5f3bea88517e47b3060a31e6",
+      "git_blob_sha1": "d85844eab82fee54333d4684f267513931ffdb77"
     },
     {
       "path": "work/arm_fault_diagnostics.py",
-      "bytes": 12427,
-      "sha256": "8d37ad1d344cb63bf6a8619cf0e956e2daca049095e5f250a539ade3f94333b2",
-      "git_blob_sha1": "421adc9c2304630bea79854f077b6fec03f262f8"
+      "bytes": 12457,
+      "sha256": "2070c114920004542c76cd3aea955c7ffd08f21d1db8b00bc637cef59d4ad24c",
+      "git_blob_sha1": "3dfb068eea23da3f8f27100a1570d459760d19af"
     },
     {
       "path": "work/arm_irq_entry.py",
@@ -1238,6 +1238,24 @@
       "bytes": 9768,
       "sha256": "69cbb2402559e7ce620fd54a7c8de38c28dcccd316a20cc10312afb0b98dcfbe",
       "git_blob_sha1": "d97a38752f5a09048d74bfba7e08c9b765434f0e"
+    },
+    {
+      "path": "work/continue_pmic_7000m.py",
+      "bytes": 9768,
+      "sha256": "7094c05f46eb94608f7928568d3662f23c9861d3841e3a92fa3053dc55f45101",
+      "git_blob_sha1": "89d19034f874a1e2f4b2b4594b2398bbc210253a"
+    },
+    {
+      "path": "work/continue_pmic_7250m.py",
+      "bytes": 9768,
+      "sha256": "6190afc5411270c2f5b814c353f26e0502de7022c1a52c9bd2401e365a253de6",
+      "git_blob_sha1": "de653e435261ae96e8a90376ef31c1a75a6a7b52"
+    },
+    {
+      "path": "work/continue_pmic_7500m.py",
+      "bytes": 9768,
+      "sha256": "f79572c35be165d1b7c669ce7c2ed89df37f32d7923ce50b43df5b45ac160060",
+      "git_blob_sha1": "f659e0091355e3009ed1686195e88f0978d1da23"
     },
     {
       "path": "work/continue_with_checkpoints.py",
@@ -2866,6 +2884,36 @@
       "git_blob_sha1": "137727ad8a0617aab8d00693662a9e80a8c30eec"
     },
     {
+      "path": "work/pmic7250_fault_budget.py",
+      "bytes": 1240,
+      "sha256": "a8b3d32373fc8a102970f82dedbbcf2b008679770b091bae04cdb75ca2bf694a",
+      "git_blob_sha1": "1db398757a59f608c49930aad5200d797622a3c7"
+    },
+    {
+      "path": "work/pmic7250_fault_review.py",
+      "bytes": 609,
+      "sha256": "b887ec0825e2cf7a1ad80fd609ea1b68e90988491bb840ea614218ce42f0625a",
+      "git_blob_sha1": "d501f6e3d061e044dbb0a0cc63118ffa26620d1d"
+    },
+    {
+      "path": "work/pmic7500_slimbus_review.py",
+      "bytes": 464,
+      "sha256": "585b071f3ab1af6e9d7959398ce287e63f68dcb96ef523699ac2c1ac2f7ec8fa",
+      "git_blob_sha1": "d048ab0be4d6a0acaaf976c604bb7ca781ebe72c"
+    },
+    {
+      "path": "work/pmic7500_slimbus_tx.py",
+      "bytes": 1101,
+      "sha256": "b0456acfac5ebfc1f3e6949a0f0f981f052bc0bfeea7717a7bdd9973c36dca22",
+      "git_blob_sha1": "06eb2dbe62bb228083798beeb447a523dbedf886"
+    },
+    {
+      "path": "work/pmic7500_stmia_abort.py",
+      "bytes": 1024,
+      "sha256": "647ba35870070cf0f4943caf36a424ddcae9399271461a0e1f11e2efa9c92c30",
+      "git_blob_sha1": "f79763d67f11d76960bf5d9e85ea237abf35b0ae"
+    },
+    {
       "path": "work/pmic_virtual_rebind.py",
       "bytes": 4417,
       "sha256": "da82a37285b00d180bc7298defc0bec3b11f8f3a273064d01bbdfe9dac688e36",
@@ -3484,6 +3532,12 @@
       "git_blob_sha1": "5f570350d7bee8a254faf73591d7717e8e451bb3"
     },
     {
+      "path": "work/slimbus_pending_tx.py",
+      "bytes": 2509,
+      "sha256": "eab55693d8f9e57ea18f944ac67e2e12f0687d66fb010f2e8cd81103a1f37a6a",
+      "git_blob_sha1": "3990360a08194d84aa5105898cd502bbafcb545b"
+    },
+    {
       "path": "work/start_checkpoint_pilot.py",
       "bytes": 854,
       "sha256": "89b733a2dd18a427359fe05a9632c4cf4c8793ae5b006532af6b7966afdddd57",
@@ -3770,6 +3824,12 @@
       "bytes": 2680,
       "sha256": "ab4cb96d0e3bd7aab3f005ad45b4cf2f8d2a019ec281e5018ede5ec20d03d168",
       "git_blob_sha1": "ed8d4f3def00ee443d8e933f51d66dcfdc4b847f"
+    },
+    {
+      "path": "work/test_cross_page_stmia.py",
+      "bytes": 6659,
+      "sha256": "36fe21547210996a2ee5fa9760f95636802f58345b1be7d3e7962d7db7ee5ee6",
+      "git_blob_sha1": "33a7355a86d408d896fe413201258e277b57f04c"
     },
     {
       "path": "work/test_debug_disabled.py",
@@ -4672,6 +4732,12 @@
       "git_blob_sha1": "d005337524e815e1192815106db17e3afb5ba634"
     },
     {
+      "path": "work/test_slimbus_pending_tx.py",
+      "bytes": 2640,
+      "sha256": "915e1fc1a94ee4613ca05887ac8a5e6be9a27ea0671fd5cbf9899dbec19bea9a",
+      "git_blob_sha1": "83b290a22dcbe12bd41682fbeb3c9f1c2375fd7b"
+    },
+    {
       "path": "work/test_smem_heap_native.py",
       "bytes": 2411,
       "sha256": "be9f85dfb0274dffd9eda5ff257d468a570298541122ae22215ba6693dc02908",
@@ -5066,6 +5132,24 @@
       "bytes": 4359,
       "sha256": "b42314c0c7ad358586db34581f3ecb3fc7f577f661d111f971d3474bccf152d3",
       "git_blob_sha1": "6c6b929de839e00b1b64e1e500ceaff8944ed710"
+    },
+    {
+      "path": "work/verify_pmic_7000m_target.py",
+      "bytes": 4356,
+      "sha256": "d1214de60de71ddfa3055461417a3ddb56b39619e2c441191fda6052713bfff4",
+      "git_blob_sha1": "c092c4294f7a3b49d63ed130c0664a6331476768"
+    },
+    {
+      "path": "work/verify_pmic_7250m_target.py",
+      "bytes": 4542,
+      "sha256": "2433d68c1ccc2ae432f302fafe251f3cdb048bbaef8a50cc1e85ed028030eaca",
+      "git_blob_sha1": "a9e8b06e05fa5547819db1e6cdeec84c1fc749fa"
+    },
+    {
+      "path": "work/verify_pmic_7500m_target.py",
+      "bytes": 5100,
+      "sha256": "e3fe8efa032cfcdac1e2606b1c0585eb580b3e06151428fd50e6de08ccee74f8",
+      "git_blob_sha1": "77568a638fa297ac8764527c6368e36eac17e0ca"
     },
     {
       "path": "work/verify_pool_store_blocker.py",

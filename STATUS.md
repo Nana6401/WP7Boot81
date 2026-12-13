@@ -1,6 +1,6 @@
 # Verified source snapshot - 13 December 2026
 
-The experimental virtual-board run reached **6,750,000,004 estimated continuation instructions** and stopped at the requested target. The **735,924 assisted repair instructions are excluded** from that milestone; the native counter is 6,750,735,928. Execution estimates do not establish full boot. Lumia 800 hardware compatibility remains unverified and this source is not a flashable ROM.
+The experimental virtual-board run reached **7,500,000,000 estimated continuation instructions** and stopped at the requested target. The **735,924 assisted repair instructions are excluded** from that milestone; the native counter is 7,500,735,924. Execution estimates do not establish full boot. Lumia 800 hardware compatibility remains unverified and this source is not a flashable ROM.
 
 The earlier PMIC crash was reproduced in a historical checkpoint. Investigation found that donor SSBI windows overlapped RAM advertised by the prototype. The new explicit virtual PMIC model uses separate physical windows, and the original guest driver performed teardown and initialization after an assisted resource rebind and retry. This is a host-assisted virtual-board experiment; a physical driver port and uninterrupted natural cold boot have not been demonstrated.
 
@@ -12,11 +12,17 @@ New source includes the virtual SSBI model, checkpoint RAM reader, diagnostic/re
 
 ## Latest continuation
 
-The run resumed the verified 6.5B checkpoint. At 6,514,308,093 continuation instructions, Unicorn stopped at Thumb `UDF #0xFA` (Windows `__rdpmccntr64`). A host adapter now delivers this instruction to the native UND vector with the architectural saved state and return address. It supplies no performance-counter result and leaves guest code unchanged. Focused Unicorn tests cover banked state, vector selection, native exception return, unchanged result registers and rejection of other trap opcodes. The guest continued to the requested target.
+The verified run resumed the 7.25B checkpoint and stopped at exactly 7,500,000,000 estimated continuation instructions. Fresh-process restore passed without further guest execution, with three completed native cross-page STMIA retries and one SLIMbus TX submission retained. The original kernel remained unchanged and no active guest bugcheck was reported.
 
-The new continuation controllers and target verifiers cover the 5.5B through 6.75B milestones. Each requires private checkpoint inputs and the exact source archive. The latest local checkpoint was verified in a fresh process without further guest execution.
+At 7,334,365,777 continuation instructions, an exact Thumb `STMIA.W r3!, {r1,r12}` store crossed into a second page that required a guest page fault. The ordinary-RAM-only restart path now supports this form. Native guest exception handling repairs the translation or permission fault and retries the instruction; the host adapter does not write RAM or page tables. Tests cover partial stores, noncontiguous physical pages, guest return/retry, writeback and rejection guards.
 
-Reference: [Microsoft ARM instruction discussion](https://devblogs.microsoft.com/oldnewthing/20210618-00/?p=105324).
+At 7,356,571,822 continuation instructions, the SLIMbus model encountered a memory-to-device pipe submission. A bounded backend now records pending TX descriptors on the disconnected virtual bus. It does not advance consumer cursors, write data, report completion, raise transfer IRQs, deliver bus messages or invent peer responses. This is bookkeeping support, not working SLIMbus or audio hardware. Tests cover native MMIO posting, unchanged RAM and IRQ state, reset cancellation and pre-commit descriptor guards.
+
+During the preceding 7.25B continuation, the finite host translation-abort diagnostic allowance reached 16,384 events. Review confirmed the last 64 faults completed native guest retries with no active bugcheck. The allowance was raised to 32,768 without changing CPU, RAM, guest page tables, devices, clocks or instruction count; the restored checkpoint verifies this setting.
+
+The earlier counter-service fix remains: Thumb `UDF #0xFA` is delivered to the native UND vector with architectural saved state and return address. No counter result is supplied. [Microsoft encoding reference](https://devblogs.microsoft.com/oldnewthing/20210618-00/?p=105324).
+
+Continuation controllers and target verifiers now cover milestones through 7.5B. Each requires private checkpoint inputs and the exact source archive. The latest source passed four focused scripts covering STMIA and NEON cross-page stores plus SLIMbus TX and RX posting. Firmware and private checkpoints remain local.
 
 ## Source layout
 
