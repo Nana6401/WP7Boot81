@@ -5,6 +5,8 @@ from unicorn.arm_const import UC_ARM_REG_PC,UC_ARM_REG_CPSR,UC_ARM_REG_R2,UC_ARM
 SIGNATURE=bytes.fromhex('9446fddefede7047')
 PRINT_SIGNATURE=bytes.fromhex('13460a46018840684ff0010cfddefede7047')
 def handle_symbol_notification(u,point,read):
+ event=arm_undefined_entry.enter_counter_udf(u,read)
+ if event is not None:return event
  pc=u.reg_read(UC_ARM_REG_PC);cpsr=u.reg_read(UC_ARM_REG_CPSR)
  if pc==point-0x1c and cpsr&32 and not cpsr&((0x3f<<10)|(3<<25)):
   if u.reg_read(UC_ARM_REG_R12)!=1 or read(u,point-0x28,len(PRINT_SIGNATURE))!=PRINT_SIGNATURE:return None

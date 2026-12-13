@@ -4,8 +4,9 @@ Experimental research toward running **Windows Phone 8.1 on the Nokia Lumia 800 
 
 ## Current status
 
-The latest verified run reached **5,250,000,000 estimated continuation instructions** and stopped at its target. **735,924 assisted repair instructions are excluded** from that milestone.
+The latest verified run reached **6,750,000,004 estimated continuation instructions** and stopped at its target. **735,924 assisted repair instructions are excluded** from that milestone.
 
+- The latest continuation adds native undefined-instruction delivery for the Windows performance-counter service; the guest handles the exception without a supplied counter result.
 - A reboot-safe checkpoint and matching source archive were saved locally.
 - A fresh process restored the checkpoint and verified CPU, RAM, clock and device state without executing further guest instructions.
 - The run passed the earlier PMIC failure after an experimental virtual-board resource correction and native driver retry.

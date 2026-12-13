@@ -1,6 +1,6 @@
-# Verified source snapshot - 12 December 2026
+# Verified source snapshot - 13 December 2026
 
-The experimental virtual-board run reached **5,250,000,000 estimated continuation instructions** and stopped at the requested target. The **735,924 assisted repair instructions are excluded** from that milestone; the native counter is 5,250,735,924. Execution estimates do not establish full boot. Lumia 800 hardware compatibility remains unverified and this source is not a flashable ROM.
+The experimental virtual-board run reached **6,750,000,004 estimated continuation instructions** and stopped at the requested target. The **735,924 assisted repair instructions are excluded** from that milestone; the native counter is 6,750,735,928. Execution estimates do not establish full boot. Lumia 800 hardware compatibility remains unverified and this source is not a flashable ROM.
 
 The earlier PMIC crash was reproduced in a historical checkpoint. Investigation found that donor SSBI windows overlapped RAM advertised by the prototype. The new explicit virtual PMIC model uses separate physical windows, and the original guest driver performed teardown and initialization after an assisted resource rebind and retry. This is a host-assisted virtual-board experiment; a physical driver port and uninterrupted natural cold boot have not been demonstrated.
 
@@ -9,6 +9,14 @@ A second overlap involved the APCS IPC page and the kernel zero-page worker. The
 The final checkpoint and matching source archive were restored in a fresh process. CPU/MMU/VFP, RAM, clock and device fingerprints passed the loader checks without guest execution; no active guest bugcheck was found. The original kernel hash and original backup lengths were unchanged. Private checkpoints and firmware remain local.
 
 New source includes the virtual SSBI model, checkpoint RAM reader, diagnostic/replay tools, resource-rebind experiment, native memory ownership correction, continuation controller, target verifier and focused model tests. Some scripts require this exact donor build and historical checkpoint sources; they are research tools requiring private local inputs.
+
+## Latest continuation
+
+The run resumed the verified 6.5B checkpoint. At 6,514,308,093 continuation instructions, Unicorn stopped at Thumb `UDF #0xFA` (Windows `__rdpmccntr64`). A host adapter now delivers this instruction to the native UND vector with the architectural saved state and return address. It supplies no performance-counter result and leaves guest code unchanged. Focused Unicorn tests cover banked state, vector selection, native exception return, unchanged result registers and rejection of other trap opcodes. The guest continued to the requested target.
+
+The new continuation controllers and target verifiers cover the 5.5B through 6.75B milestones. Each requires private checkpoint inputs and the exact source archive. The latest local checkpoint was verified in a fresh process without further guest execution.
+
+Reference: [Microsoft ARM instruction discussion](https://devblogs.microsoft.com/oldnewthing/20210618-00/?p=105324).
 
 ## Source layout
 
